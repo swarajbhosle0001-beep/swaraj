@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Love You BUNNY </title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%); /* Premium romantic pink gradient */
+            color: #8b008b; /* Deep magenta for love theme */
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Subtle Floating Hearts Background */
+        .hearts-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .heart-bg {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 105, 180, 0.3);
+            animation: float 8s linear infinite;
+        }
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Love Messages Container */
+        .love-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 20px;
+            z-index: 10;
+            scrollbar-width: none; /* Hide scrollbar for clean look */
+        }
+        .love-container::-webkit-scrollbar {
+            display: none;
+        }
+        .love-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            backdrop-filter: blur(10px); /* Premium glassmorphism effect */
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: lovePulse 2s ease-in-out infinite alternate, fadeInUp 1s ease-out forwards;
+            animation-delay: calc(var(--delay) * 0.05s); /* Staggered animation */
+        }
+        .love-message:nth-child(even) {
+            color: #ff1493; /* Alternate colors for variety */
+        }
+        .love-message:nth-child(odd) {
+            color: #8b008b;
+        }
+        @keyframes lovePulse {
+            from {
+                transform: scale(1);
+                text-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+            }
+            to {
+                transform: scale(1.05);
+                text-shadow: 0 0 20px rgba(255, 20, 147, 0.8), 0 0 30px rgba(255, 20, 147, 0.4);
+            }
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Title */
+        .title {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 20, 147, 0.8);
+            z-index: 15;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255, 20, 147, 0.8); }
+            to { text-shadow: 0 0 30px rgba(255, 20, 147, 1), 0 0 40px rgba(255, 20, 147, 0.5); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .love-message { font-size: 1rem; padding: 8px; }
+            .title { font-size: 2rem; }
+            .love-container { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Title -->
+    <h1 class="title">I Love You... BUNNY ! 💖</h1>
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts-bg" id="hearts-bg"></div>
+
+    <!-- Love Messages Grid -->
+    <div class="love-container" id="love-container"></div>
+
+    <script>
+        // Generate Floating Hearts Background
+        function createFloatingHearts() {
+            const heartsContainer = document.getElementById('hearts-bg');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.innerHTML = '💕';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                heartsContainer.appendChild(heart);
+                setTimeout(() => heart.remove(), 8000);
+            }, 500);
+        }
+
+        // Generate 1000 "I Love You" Messages
+        function createLoveMessages() {
+            const container = document.getElementById('love-container');
+            for (let i = 0; i < 1000; i++) {
+                const message = document.createElement('div');
+                message.className = 'love-message';
+                message.textContent = 'I Love You';
+                message.style.setProperty('--delay', i); // For staggered animation
+                container.appendChild(message);
+            }
+        }
+
+        // Initialize on Load
+        window.addEventListener('load', () => {
+            createLoveMessages();
+            createFloatingHearts();
+        });
+    </script>
+</body>
+</html>
